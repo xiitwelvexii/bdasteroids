@@ -1,6 +1,8 @@
-import pygame, constants
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+import pygame
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH
 from logger import log_state
+from player import *
+from circleshape import CircleShape
 
 
 def main():
@@ -17,6 +19,8 @@ def main():
 
     font = pygame.font.Font(None, 74)
     text_surface = font.render(f"{dt}", True, (255,255,255))
+    p1 = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
+    print(f"{p1}")
 
     while True:
         #print("what is happenng?")
@@ -24,8 +28,9 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        
         pygame.Surface.fill(screen, (0,0,0))
-        screen.blit(text_surface, (250, 250))
+        p1.draw(screen)
         pygame.display.flip()
         dt = aclock.tick(60) / 1000
         print(f"{dt}")
