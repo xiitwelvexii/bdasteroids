@@ -1,3 +1,5 @@
+#bdasteroids main
+
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH
 from logger import log_state
@@ -30,10 +32,11 @@ def main():
                 return
         
         pygame.Surface.fill(screen, (0,0,0))
+        p1.update(dt)
         p1.draw(screen)
         pygame.display.flip()
         dt = aclock.tick(60) / 1000
-        print(f"{dt}")
+        #print(f"{dt}")
 
     
 

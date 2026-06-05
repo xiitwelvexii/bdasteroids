@@ -1,6 +1,9 @@
+#bdasteroids player
+
 import pygame
-from constants import PLAYER_RADIUS
+from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED
 from circleshape import CircleShape
+
 
 class Player(CircleShape):
     def __init__(self, x, y):
@@ -20,6 +23,16 @@ class Player(CircleShape):
     def draw(self, screen: pygame.Surface) -> None:
         pygame.draw.polygon(screen, (255,255,255), self.triangle())
         # must override
-        
 
+    def rotate(self, dt):
+        return (PLAYER_TURN_SPEED * dt) + self.rotation
+        
+    def update(self, dt: float) -> None:
+        keys = pygame.key.get_pressed()
+        spinmea = self.rotate(dt)
+        spinmed = self.rotate(-1 * dt)
+        if keys[pygame.K_a]:
+            self.rotation = spinmea
+        if keys[pygame.K_d]:
+            self.rotation = spinmed
 

@@ -1,3 +1,5 @@
+#bdasteroids circleshape
+
 import pygame
 
 # Base class for game objects
