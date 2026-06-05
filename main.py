@@ -21,8 +21,13 @@ def main():
 
     font = pygame.font.Font(None, 74)
     text_surface = font.render(f"{dt}", True, (255,255,255))
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
     p1 = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
-    print(f"{p1}")
+
+    #print(f"{p1}")
 
     while True:
         #print("what is happenng?")
@@ -30,10 +35,14 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        
         pygame.Surface.fill(screen, (0,0,0))
-        p1.update(dt)
-        p1.draw(screen)
+        for p in updatable:
+            p1.update(dt)
+        
+        for o in drawable:
+            p1.draw(screen)
+        #p1.update(dt)
+        #p1.draw(screen)
         pygame.display.flip()
         dt = aclock.tick(60) / 1000
         #print(f"{dt}")
