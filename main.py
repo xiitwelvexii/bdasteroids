@@ -1,8 +1,8 @@
 #bdasteroids main
 
-import pygame
+import pygame, sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH
-from logger import log_state
+from logger import log_state, log_event
 from player import *
 from circleshape import CircleShape
 from asteroidfield import AsteroidField
@@ -45,17 +45,22 @@ def main():
         pygame.Surface.fill(screen, (0,0,0))
         for p in updatable:
             p.update(dt)
-        
+
+
+            
+
         for o in drawable:
             o.draw(screen)
-        #p1.update(dt)
-        #p1.draw(screen)
+
+        for a in asteroids:
+            if  a.collides_with(p1) == True:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         pygame.display.flip()
         dt = aclock.tick(60) / 1000
-        #print(f"{dt}")
-        #print(f"{PLAYER_SPEED}")
-        #print(f"{p1.rotation}")
-        #print(f"{p1.position}")
+
     
 
 
