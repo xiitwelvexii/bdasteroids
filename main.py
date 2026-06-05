@@ -5,6 +5,8 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH
 from logger import log_state
 from player import *
 from circleshape import CircleShape
+from asteroidfield import AsteroidField
+from asteroid import Asteroid
 
 
 def main():
@@ -23,7 +25,12 @@ def main():
     text_surface = font.render(f"{dt}", True, (255,255,255))
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
 
+    
+    af1 = AsteroidField()
     Player.containers = (updatable, drawable)
     p1 = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
 
@@ -37,10 +44,10 @@ def main():
                 return
         pygame.Surface.fill(screen, (0,0,0))
         for p in updatable:
-            p1.update(dt)
+            p.update(dt)
         
         for o in drawable:
-            p1.draw(screen)
+            o.draw(screen)
         #p1.update(dt)
         #p1.draw(screen)
         pygame.display.flip()
