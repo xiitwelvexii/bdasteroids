@@ -37,7 +37,9 @@ def main():
         pygame.display.flip()
         dt = aclock.tick(60) / 1000
         #print(f"{dt}")
-
+        #print(f"{PLAYER_SPEED}")
+        #print(f"{p1.rotation}")
+        #print(f"{p1.position}")
     
 
 
