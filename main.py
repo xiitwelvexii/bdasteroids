@@ -1,69 +1,59 @@
-#bdasteroids main
+import sys
 
-import pygame, sys
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH
-from logger import log_state, log_event
-from player import *
-from circleshape import CircleShape
-from asteroidfield import AsteroidField
+import pygame
 from asteroid import Asteroid
+from asteroidfield import AsteroidField
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from logger import log_event, log_state
+from player import Player
 from shot import Shot
 
-def main():
-    print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
-    print(f"Screen width: SCREEN_WIDTH")
-    print(f"Screen height: SCREEN_HEIGHT")
+
+def main() -> None:
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
 
-    #initialize gameclock for fps
-    aclock = pygame.time.Clock()
-    #variable for tracking time
-    dt = 0.0
-
-    font = pygame.font.Font(None, 74)
-    text_surface = font.render(f"{dt}", True, (255,255,255))
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
     shots = pygame.sprite.Group()
 
     Asteroid.containers = (asteroids, updatable, drawable)
-    AsteroidField.containers = (updatable)
     Shot.containers = (shots, updatable, drawable)
-    
-    af1 = AsteroidField()
+    AsteroidField.containers = updatable
+    asteroid_field = AsteroidField()
+
     Player.containers = (updatable, drawable)
-    p1 = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
-    #print(f"{p1.position[0]}")
-    #shot1 = Shot(p1.position[0] + 20, p1.position[1] + 20, SHOT_RADIUS, pygame.Vector2(0, 500))
-    #print(f"{p1}")
+
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
+    dt = 0.0
 
     while True:
-        #print("what is happenng?")
         log_state()
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        pygame.Surface.fill(screen, (0,0,0))
 
-        for p in updatable:
-            p.update(dt)
-         
-        for o in drawable:
-            o.draw(screen)
+        updatable.update(dt)
 
-        for a in asteroids:
-            if  a.collides_with(p1) == True:
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
 
+        screen.fill("black")
+
+        for obj in drawable:
+            obj.draw(screen)
+
         pygame.display.flip()
-        dt = aclock.tick(60) / 1000
 
-    
-
+        # limit the framerate to 60 FPS
+        dt = clock.tick(60) / 1000
 
 
 if __name__ == "__main__":
