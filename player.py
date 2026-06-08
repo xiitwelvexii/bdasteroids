@@ -6,6 +6,7 @@ from constants import (
     PLAYER_SHOOT_SPEED,
     PLAYER_SPEED,
     PLAYER_TURN_SPEED,
+    PLAYER_SHOOT_COOLDOWN_SECONDS
 )
 from shot import Shot
 
@@ -14,6 +15,7 @@ class Player(CircleShape):
     def __init__(self, x: float, y: float) -> None:
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0.0
+        self.scooldown = 0
 
     def draw(self, screen: pygame.Surface) -> None:
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
@@ -28,7 +30,8 @@ class Player(CircleShape):
 
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
-
+        self.scooldown = self.scooldown - dt
+        
         if keys[pygame.K_w]:
             self.move(dt)
         if keys[pygame.K_s]:
@@ -38,7 +41,9 @@ class Player(CircleShape):
         if keys[pygame.K_d]:
             self.rotate(dt)
         if keys[pygame.K_SPACE]:
-            self.shoot()
+            if self.scooldown <= 0:
+                self.shoot()
+                self.scooldown = PLAYER_SHOOT_COOLDOWN_SECONDS
 
     def shoot(self) -> None:
         shot = Shot(self.position.x, self.position.y)
