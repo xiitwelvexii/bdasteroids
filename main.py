@@ -7,7 +7,7 @@ from player import *
 from circleshape import CircleShape
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
-
+from shot import Shot
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -26,14 +26,17 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
+
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
-
+    Shot.containers = (shots, updatable, drawable)
     
     af1 = AsteroidField()
     Player.containers = (updatable, drawable)
     p1 = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
-
+    #print(f"{p1.position[0]}")
+    #shot1 = Shot(p1.position[0] + 20, p1.position[1] + 20, SHOT_RADIUS, pygame.Vector2(0, 500))
     #print(f"{p1}")
 
     while True:
@@ -43,12 +46,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
         pygame.Surface.fill(screen, (0,0,0))
+
         for p in updatable:
             p.update(dt)
-
-
-            
-
+         
         for o in drawable:
             o.draw(screen)
 
